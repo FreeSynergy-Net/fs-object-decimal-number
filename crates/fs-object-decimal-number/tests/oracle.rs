@@ -2,7 +2,7 @@
 //! the kind crate has no kernel dependency) through the object contract, the only public way in: the canonical text of every accepted case, a refusal for
 //! every refused case. (The refusal code words are checked by the unit rows of the crate.)
 
-use fs_object::Object;
+use fs_object::{MakeError, Object};
 use fs_object_decimal_number::DecimalNumber;
 
 struct Case {
@@ -66,4 +66,27 @@ fn the_stored_form_round_trips() {
 fn a_megabyte_of_input_is_refused_by_the_contract() {
     let huge = "9".repeat(1_000_000);
     assert!(Object::<DecimalNumber>::make(&huge).is_err());
+}
+
+/// The extra cases (`tests/data/extra-cases.toml`) through the contract: every one is refused as a problem of the check.
+#[test]
+fn the_contract_refuses_every_extra_case() {
+    let table: toml::Table = include_str!("data/extra-cases.toml").parse().unwrap();
+    let all = table["case"].as_array().unwrap();
+    assert!(all.len() >= 2, "the extra cases are whole: {}", all.len());
+    for c in all {
+        let c = c.as_table().unwrap();
+        let input = c["input"].as_str().unwrap();
+        match Object::<DecimalNumber>::make(input) {
+            Ok(_) => panic!(
+                "the contract made an object of a refused case: {:?}",
+                c["note"]
+            ),
+            Err(MakeError::Problem(refusal)) => {
+                let problem = refusal.problem().expect("an open kind shows its problem");
+                assert_eq!(Some(problem.word()), c["reason"].as_str());
+            }
+            Err(other) => panic!("not a problem of the check: {other:?}"),
+        }
+    }
 }

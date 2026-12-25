@@ -97,3 +97,21 @@ fn a_megabyte_of_input_is_refused_at_once_as_too_long() {
         DecimalProblem::TooLong
     );
 }
+
+/// The extra cases (`tests/data/extra-cases.toml`, the refusals of this crate that the shared kernel file does not name) through the
+/// same checker: every one is refused with the code word it names.
+#[test]
+fn the_extra_cases_answer() {
+    let table: toml::Table = include_str!("../tests/data/extra-cases.toml")
+        .parse()
+        .unwrap();
+    let all = table["case"].as_array().unwrap();
+    assert!(all.len() >= 2, "the extra cases are whole: {}", all.len());
+    for c in all {
+        let c = c.as_table().unwrap();
+        let input = c["input"].as_str().unwrap();
+        assert_eq!(c["verdict"].as_str(), Some("refuse"));
+        let p = Decimal::parse(input).unwrap_err();
+        assert_eq!(Some(p.word()), c["reason"].as_str(), "{:?}", c["note"]);
+    }
+}
