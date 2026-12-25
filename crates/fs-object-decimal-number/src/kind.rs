@@ -2,7 +2,7 @@
 //!
 //! Pattern: Template method with a sealed call – the kind brings its check, only the contract (`Object::make`) calls it.
 
-use fs_object::{AiCeiling, CheckToken, Kind, Marking, Sight};
+use fs_object::{AiCeiling, CheckToken, Declared, Kind, Marking, Sight};
 
 use crate::{Decimal, DecimalProblem};
 
@@ -10,12 +10,15 @@ use crate::{Decimal, DecimalProblem};
 #[derive(Clone, Copy, Debug)]
 pub struct DecimalNumber;
 
-impl Kind for DecimalNumber {
+impl Declared for DecimalNumber {
     const NAME: &'static str = "decimal-number";
     const VERSION: u32 = 1;
     const MARKING: Marking = Marking::Open;
-    const SIGHT: Sight = Sight::Owner;
+    const SIGHT: Sight = Sight::Everyone;
     const AI_CEILING: AiCeiling = AiCeiling::ReadWrite;
+}
+
+impl Kind for DecimalNumber {
     type Value = Decimal;
     type Problem = DecimalProblem;
 

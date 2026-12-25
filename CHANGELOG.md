@@ -4,7 +4,8 @@ Version = tag.
 
 ## Unreleased
 
-- Added (AI-written, Claude Sonnet 5.5): the value kind `DecimalNumber` of the object contract (`fs-object` 0.7.1): the check of the decimal number (an exact number of a 64-bit whole number and up to 18 places, in the text form of `xsd:decimal` (`-12.50`, `.5`, `5.`; no exponent, no spaces; the scale as written is kept)), the value type `Decimal` and the refusal `DecimalProblem`. Declared: marking `Open`, sight owner only, AI ceiling read and write; the golden declaration row pins it.
+- Changed (AI-written, Claude Sonnet 5.5): kernel contract 0.8.0: `Declared` split (the kind declares name, version, marking, sight and AI ceiling in `impl Declared`, check and text stay in `impl Kind`); sight `Everyone` (was `Owner`). `Declared::VERSION` stays 1 (untagged). The golden declaration row follows.
+- Added (AI-written, Claude Sonnet 5.5): the value kind `DecimalNumber` of the object contract (`fs-object` 0.8.0): the check of the decimal number (an exact number of a 64-bit whole number and up to 18 places, in the text form of `xsd:decimal` (`-12.50`, `.5`, `5.`; no exponent, no spaces; the scale as written is kept)), the value type `Decimal` and the refusal `DecimalProblem`. Declared: marking `Open`, sight everyone, AI ceiling read and write; the golden declaration row pins it.
 - The shared accept and refuse cases are kept as data (`tests/data/cases.toml`, the file `decimal` of the kernel's `check-cases`, a byte copy), so the crate has no kernel dependency.
 - The value type shows its number in `Debug` (an open kind has no mask). The checker (`parse`) is crate-private, so the only public way in is the contract (`Object::<DecimalNumber>::make`); a text over 1024 bytes is refused as `TooLong` before any work.
 - The new refusal word `TooLong` (a text over 1024 bytes) is not in the kernel's case file: the kernel type had no bound; the shared cases do not name it.
@@ -13,4 +14,4 @@ Version = tag.
 
 - New refusal word `TooLong` of the kind `DecimalNumber`: the raw text is bounded to 1024 bytes (counted before trimming, checked before any other work); a longer text is refused as `TooLong`.
 - The refusing cases are the data file `tests/data/extra-cases.toml` (an over-long text, and spaces in front that push a text over the bound), run through the checker and through the contract. The shared `tests/data/cases.toml` is not changed.
-- Declaration unchanged by the owner's ruling: marking `Open`, AI ceiling read and write, sight owner only (see the open card about the sight variant).
+- Declaration unchanged by the owner's ruling: marking `Open`, AI ceiling read and write, sight everyone.

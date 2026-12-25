@@ -15,7 +15,7 @@ categories = ["parser-implementations", "mathematics"]
 # the text writer of the number (exact, no rounding); the checks are ours
 rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
 # The object contract: the kind implements `Kind`, the contract makes the object. The only FreeSynergy crate a value kind needs.
-fs-object = { version = "0.7.1", registry = "freesynergy" }
+fs-object = { version = "0.8.0", registry = "freesynergy" }
 
 [dev-dependencies]
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }
