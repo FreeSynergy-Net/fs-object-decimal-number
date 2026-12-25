@@ -1,0 +1,10 @@
+# Changelog
+
+Version = tag.
+
+## Unreleased
+
+- Added (AI-written, Claude Sonnet 5.5): the value kind `DecimalNumber` of the object contract (`fs-object` 0.7.1): the check of the decimal number (an exact number of a 64-bit whole number and up to 18 places, in the text form of `xsd:decimal` (`-12.50`, `.5`, `5.`; no exponent, no spaces; the scale as written is kept)), the value type `Decimal` and the refusal `DecimalProblem`. Declared: marking `Open`, sight owner only, AI ceiling read and write; the golden declaration row pins it.
+- The shared accept and refuse cases are kept as data (`tests/data/cases.toml`, the file `decimal` of the kernel's `check-cases`, a byte copy), so the crate has no kernel dependency.
+- The value type shows its number in `Debug` (an open kind has no mask). The checker (`parse`) is crate-private, so the only public way in is the contract (`Object::<DecimalNumber>::make`); a text over 1024 bytes is refused as `TooLong` before any work.
+- The new refusal word `TooLong` (a text over 1024 bytes) is not in the kernel's case file: the kernel type had no bound; the shared cases do not name it.

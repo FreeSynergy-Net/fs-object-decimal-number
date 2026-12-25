@@ -1,0 +1,21 @@
+[package]
+name = "fs-object-decimal-number"
+description = "FreeSynergy: the decimal number as a value kind of the object contract: an exact number of a 64-bit whole number and up to 18 places, text form of xsd:decimal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+keywords = ["decimal", "number", "xsd"]
+categories = ["parser-implementations", "mathematics"]
+
+[dependencies]
+# the text writer of the number (exact, no rounding); the checks are ours
+rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
+# The object contract: the kind implements `Kind`, the contract makes the object. The only FreeSynergy crate a value kind needs.
+fs-object = { version = "0.7.1", registry = "freesynergy" }
+
+[dev-dependencies]
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }
