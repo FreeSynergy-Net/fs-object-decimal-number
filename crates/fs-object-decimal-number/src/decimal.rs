@@ -49,13 +49,14 @@ impl Decimal {
         rust_decimal::Decimal::new(self.mantissa, u32::from(self.scale))
     }
 
-    /// Read a number the way the text form says. Crate-private: a value comes into the world only through the contract
-    /// (`Object::<DecimalNumber>::make`), never bare.
+    /// Read a number the way the text form says: the ONE pure parse; the check of the kind calls it. It makes a VALUE for those who
+    /// only need the number (a quantity reads its number part with it); an OBJECT still comes only through the contract
+    /// (`Object::<DecimalNumber>::make`).
     ///
     /// # Errors
     /// `TooLong` (over 1024 bytes, before any other work), `Empty`, `BadDecimal` (not the text form), `OutOfRange` (more than 64 bit
     /// or more than 18 places; digits are never cut off).
-    pub(crate) fn parse(typed: &str) -> Result<Self, DecimalProblem> {
+    pub fn parse(typed: &str) -> Result<Self, DecimalProblem> {
         // bound the work first
         if typed.len() > RAW_LIMIT {
             return Err(DecimalProblem::TooLong);
