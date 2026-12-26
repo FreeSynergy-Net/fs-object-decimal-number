@@ -6,7 +6,7 @@ use fs_object::{AiCeiling, CheckToken, Declared, Kind, Marking, Sight};
 
 use crate::{Decimal, DecimalProblem};
 
-/// The kind of object "decimal number". Make one with `Object::<DecimalNumber>::make("12.50")`.
+/// The kind of object "decimal number". Make one with `Object::<DecimalNumber>::make(id, "12.50")`.
 #[derive(Clone, Copy, Debug)]
 pub struct DecimalNumber;
 

@@ -4,6 +4,12 @@
 use fs_object::{AiCeiling, Declaration, Declared, Marking, Object, Sight, declaration_of};
 use fs_object_decimal_number::DecimalNumber;
 
+/// A fixed id (version 7): the contract takes the id from the caller.
+fn id() -> fs_object::ObjectId {
+    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+        .expect("a version 7 id")
+}
+
 #[test]
 fn the_golden_declaration_row_of_the_decimal_number_kind() {
     assert_eq!(
@@ -17,7 +23,7 @@ fn the_golden_declaration_row_of_the_decimal_number_kind() {
 /// An open kind is not masked: the number shows in `Debug` (the value type has the plain derived `Debug`).
 #[test]
 fn an_open_number_is_shown_in_debug() {
-    let made = Object::<DecimalNumber>::make("12.50").expect("a number");
+    let made = Object::<DecimalNumber>::make(id(), "12.50").expect("a number");
     let value = made.object.value();
     assert_eq!(format!("{value:?}"), "Decimal { mantissa: 1250, scale: 2 }");
 }

@@ -5,6 +5,12 @@
 use fs_object::{MakeError, Object};
 use fs_object_decimal_number::DecimalNumber;
 
+/// A fixed id (version 7): the contract takes the id from the caller.
+fn id() -> fs_object::ObjectId {
+    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+        .expect("a version 7 id")
+}
+
 struct Case {
     input: String,
     accept: bool,
@@ -33,7 +39,7 @@ fn cases() -> Vec<Case> {
 #[test]
 fn the_contract_makes_an_object_of_every_accepted_case_and_refuses_the_rest() {
     for c in cases() {
-        match (Object::<DecimalNumber>::make(&c.input), c.accept) {
+        match (Object::<DecimalNumber>::make(id(), &c.input), c.accept) {
             (Ok(made), true) => {
                 assert_eq!(
                     Some(made.object.text().as_str()),
@@ -55,8 +61,12 @@ fn the_contract_makes_an_object_of_every_accepted_case_and_refuses_the_rest() {
 #[test]
 fn the_stored_form_round_trips() {
     for c in cases().into_iter().filter(|c| c.accept) {
-        let once = Object::<DecimalNumber>::make(&c.input).unwrap().object;
-        let again = Object::<DecimalNumber>::make(&once.text()).unwrap().object;
+        let once = Object::<DecimalNumber>::make(id(), &c.input)
+            .unwrap()
+            .object;
+        let again = Object::<DecimalNumber>::make(id(), &once.text())
+            .unwrap()
+            .object;
         assert_eq!(once.text(), again.text(), "{:?}", c.input);
         assert_eq!(once.value(), again.value(), "{:?}", c.input);
     }
@@ -65,7 +75,7 @@ fn the_stored_form_round_trips() {
 #[test]
 fn a_megabyte_of_input_is_refused_by_the_contract() {
     let huge = "9".repeat(1_000_000);
-    assert!(Object::<DecimalNumber>::make(&huge).is_err());
+    assert!(Object::<DecimalNumber>::make(id(), &huge).is_err());
 }
 
 /// The extra cases (`tests/data/extra-cases.toml`) through the contract: every one is refused as a problem of the check.
@@ -77,7 +87,7 @@ fn the_contract_refuses_every_extra_case() {
     for c in all {
         let c = c.as_table().unwrap();
         let input = c["input"].as_str().unwrap();
-        match Object::<DecimalNumber>::make(input) {
+        match Object::<DecimalNumber>::make(id(), input) {
             Ok(_) => panic!(
                 "the contract made an object of a refused case: {:?}",
                 c["note"]
