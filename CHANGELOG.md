@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- Added (AI-written, Claude Sonnet 5.5): exact arithmetic on `Decimal`: `from_i64`, `is_zero`, `is_negative`, `abs`, `checked_add`, `checked_sub`, `checked_mul`, `half`, `scaled` (value times numerator over denominator, exact or refused), a total order that follows the number and not the scale (like `Eq`), and the checked float edge `to_f64` / `from_f64` (never a silent zero, never NaN or infinity). The refusal is the new word type `ArithmeticProblem` (`OutOfRange`, `NotExact`, `DivideByZero`); digits are never cut off. First user: the geometry kind crate.
+
 - Changed (AI-written, Claude Sonnet 5.5): kernel contract 0.8.0: `Declared` split (the kind declares name, version, marking, sight and AI ceiling in `impl Declared`, check and text stay in `impl Kind`); sight `Everyone` (was `Owner`). `Declared::VERSION` stays 1 (untagged). The golden declaration row follows.
 - Added (AI-written, Claude Sonnet 5.5): the value kind `DecimalNumber` of the object contract (`fs-object` 0.8.0): the check of the decimal number (an exact number of a 64-bit whole number and up to 18 places, in the text form of `xsd:decimal` (`-12.50`, `.5`, `5.`; no exponent, no spaces; the scale as written is kept)), the value type `Decimal` and the refusal `DecimalProblem`. Declared: marking `Open`, sight everyone, AI ceiling read and write; the golden declaration row pins it.
 - The shared accept and refuse cases are kept as data (`tests/data/cases.toml`, the file `decimal` of the kernel's `check-cases`, a byte copy), so the crate has no kernel dependency.
