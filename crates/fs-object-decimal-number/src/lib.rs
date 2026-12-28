@@ -9,6 +9,8 @@
 //!
 //! The crate depends on `fs-object` only among the FreeSynergy crates: no other kernel crate.
 
+mod arithmetic;
+mod arithmetic_problem;
 mod decimal;
 mod kind;
 mod problem;
@@ -16,6 +18,7 @@ mod problem;
 #[cfg(test)]
 mod oracle_tests;
 
+pub use arithmetic_problem::ArithmeticProblem;
 pub use decimal::Decimal;
 pub use kind::DecimalNumber;
 pub use problem::DecimalProblem;

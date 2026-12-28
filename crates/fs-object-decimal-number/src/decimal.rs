@@ -13,12 +13,12 @@ use crate::DecimalProblem;
 /// An exact decimal number: `mantissa / 10^scale`, at most 18 places. Not secret: `Debug` shows the number.
 #[derive(Clone, Copy, Debug)]
 pub struct Decimal {
-    mantissa: i64,
-    scale: u8,
+    pub(crate) mantissa: i64,
+    pub(crate) scale: u8,
 }
 
 /// The most decimal places a `Decimal` holds.
-const MAX_SCALE: u32 = 18;
+pub(crate) const MAX_SCALE: u32 = 18;
 
 /// The longest raw text that is looked at: a number of 19 digits, a point, a sign and spaces around it fit far below this.
 const RAW_LIMIT: usize = 1024;
@@ -45,7 +45,7 @@ impl Decimal {
         (m, s)
     }
 
-    fn to_rust_decimal(self) -> rust_decimal::Decimal {
+    pub(crate) fn to_rust_decimal(self) -> rust_decimal::Decimal {
         rust_decimal::Decimal::new(self.mantissa, u32::from(self.scale))
     }
 
