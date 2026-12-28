@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## Unreleased
+## 0.1.0
+
+The first release; it is not tagged yet.
 
 - Added (AI-written, Claude Sonnet 5.5): exact arithmetic on `Decimal`: `from_i64`, `is_zero`, `is_negative`, `abs`, `checked_add`, `checked_sub`, `checked_mul`, `half`, `scaled` (value times numerator over denominator, exact or refused), a total order that follows the number and not the scale (like `Eq`), and the checked float edge `to_f64` / `from_f64` (never a silent zero, never NaN or infinity). Sums, differences, products and halves are exact in 128 bit (no writer in between that could round), the quotient of `scaled` is checked in integers; a result is kept as written when it fits and loses only exact trailing zeros when it would not, else it is refused. The refusal is the new word type `ArithmeticProblem` (`OutOfRange`, `NotExact`, `DivideByZero`); digits are never cut off. First user: the geometry kind crate.
 
