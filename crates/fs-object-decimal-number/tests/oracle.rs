@@ -2,12 +2,12 @@
 //! the kind crate has no kernel dependency) through the object contract, the only public way in: the canonical text of every accepted case, a refusal for
 //! every refused case. (The refusal code words are checked by the unit rows of the crate.)
 
-use fs_object::{MakeError, Object};
+use fs_core_objects::{MakeError, Object};
 use fs_object_decimal_number::DecimalNumber;
 
 /// A fixed id (version 7): the contract takes the id from the caller.
-fn id() -> fs_object::ObjectId {
-    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+fn id() -> fs_core_objects::ObjectId {
+    fs_core_objects::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
         .expect("a version 7 id")
 }
 

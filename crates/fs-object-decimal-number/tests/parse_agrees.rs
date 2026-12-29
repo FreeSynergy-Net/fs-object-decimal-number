@@ -4,12 +4,12 @@
 //! Pattern: Agreement test (two public ways in, one answer).
 //! Written with AI help (Claude Sonnet 5.5).
 
-use fs_object::Object;
+use fs_core_objects::Object;
 use fs_object_decimal_number::{Decimal, DecimalNumber};
 
 /// A fixed id (version 7): the contract takes the id from the caller.
-fn id() -> fs_object::ObjectId {
-    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+fn id() -> fs_core_objects::ObjectId {
+    fs_core_objects::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
         .expect("a version 7 id")
 }
 

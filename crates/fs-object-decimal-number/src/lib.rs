@@ -7,7 +7,7 @@
 //! change of this kind. A weakening is a breaking change of the kind: the golden row in `tests/declaration.rs` turns red and
 //! forces the `VERSION` step in the same head.
 //!
-//! The crate depends on `fs-object` only among the FreeSynergy crates: no other kernel crate.
+//! The crate depends on `fs-core-objects` only among the FreeSynergy crates: no other kernel crate.
 
 mod arithmetic;
 mod arithmetic_problem;
